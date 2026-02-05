@@ -25,7 +25,15 @@ export const getDashboardStats = async (req, res) => {
     });
 
     /* ===============================
-       PAYMENTS (REAL FINANCE LOGIC)
+       RECENT ADMISSIONS
+    =============================== */
+    const recentAdmissions = await Admission.find({ collegeId })
+      .sort({ createdAt: -1 })
+      .limit(5)
+      .populate("courseId", "name");
+
+    /* ===============================
+       PAYMENTS
     =============================== */
     const payments = await Payment.find({ collegeId });
 
@@ -39,6 +47,13 @@ export const getDashboardStats = async (req, res) => {
       collected += paid;
       pending += Math.max(total - paid, 0);
     }
+
+    /* ===============================
+       RECENT PAYMENTS
+    =============================== */
+    const recentPayments = await Payment.find({ collegeId })
+      .sort({ createdAt: -1 })
+      .limit(5);
 
     /* ===============================
        SEATS
@@ -72,6 +87,9 @@ export const getDashboardStats = async (req, res) => {
         total: totalSeats,
         filled: totalSeats - availableSeats,
       },
+
+      recentAdmissions,
+      recentPayments,
     });
   } catch (err) {
     console.error("DASHBOARD ERROR:", err);

@@ -10,7 +10,7 @@ import Profile from "./modules/college/pages/Profile";
 import { CollegeProvider } from "./Context/CollegeContext";
 import CollegeProfileView from "./modules/college/pages/CollegeProfileView";
 
-
+  
 export default function App() {
   const token = localStorage.getItem("token");
 

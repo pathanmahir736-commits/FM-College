@@ -120,100 +120,189 @@ export default function Admissions() {
   }
 
   return (
-    <div className="space-y-6">
-      <h2 className="text-xl font-semibold">Student Admissions</h2>
+  <div className="space-y-8">
 
-      {admissions.length === 0 && (
-        <p className="text-gray-500">No admission requests yet.</p>
-      )}
+    {/* PAGE HEADER */}
+    <div className="mb-6">
 
-      {admissions.map((a) => (
-        <div
-          key={a._id}
-          className="bg-white border border-gray-300 hover:shadow-xl rounded-xl shadow-sm p-6 max-w-4xl mx-auto"
-        >
-          {/* HEADER */}
-          <div className="flex justify-between items-start">
-            <div>
-              <h3 className="text-lg font-semibold">{a.studentName}</h3>
-              <p className="text-sm text-gray-500">{a.email}</p>
-              <p className="text-sm mt-1">
-                Course:{" "}
-                <span className="font-medium">
-                  {a.courseId?.name || "—"}
-                </span>
-              </p>
+      <h2
+        className="
+          text-3xl font-extrabold tracking-tight
+          bg-gradient-to-r from-indigo-600 to-blue-500
+          bg-clip-text text-transparent
+        "
+      >
+        Student Admissions
+      </h2>
 
-              <button
-                onClick={() => setSelectedAdmission(a)}
-                className="text-blue-600 text-sm mt-2 hover:underline"
+      <p className="mt-2 text-sm text-gray-500">
+        Review, approve, and manage incoming student applications
+      </p>
+
+      <div className="mt-3 h-1 w-16 bg-gradient-to-r from-indigo-600 to-blue-500 rounded-full" />
+
+    </div>
+
+
+    {/* EMPTY STATE */}
+    {admissions.length === 0 && (
+      <p className="text-gray-500 text-sm">
+        No admission requests yet.
+      </p>
+    )}
+
+
+    {/* ADMISSION CARDS */}
+    {admissions.map(a => (
+
+      <div
+        key={a._id}
+        className="
+          bg-white/90 backdrop-blur
+          border border-gray-200
+          hover:shadow-xl
+          rounded-2xl
+          shadow-sm
+          p-6
+          max-w-4xl mx-auto
+          transition
+        "
+      >
+
+        {/* HEADER */}
+        <div className="flex justify-between items-start">
+
+          <div className="space-y-1">
+
+            <h3 className="text-lg font-semibold text-gray-900">
+              {a.studentName}
+            </h3>
+
+            <p className="text-sm text-gray-500">
+              {a.email}
+            </p>
+
+            <div className="flex items-center gap-2 text-sm mt-1">
+              <span className="text-gray-400">
+                Course:
+              </span>
+
+              <span
+                className="
+                  px-2 py-0.5 rounded-md
+                  bg-blue-50 text-blue-600
+                  font-medium
+                "
               >
-                View Student Details
-              </button>
+                {a.courseId?.name || "—"}
+              </span>
             </div>
 
-            {/* STATUS */}
-            <span
-              className={`px-3 py-1 text-xs rounded-full font-semibold uppercase ${
+
+            <button
+              onClick={() => setSelectedAdmission(a)}
+              className="text-blue-600 text-sm mt-2 hover:underline"
+            >
+              View Student Details
+            </button>
+
+          </div>
+
+
+          {/* STATUS */}
+          <span
+            className={`
+              px-3 py-1 text-xs rounded-full
+              font-semibold uppercase
+              ${
                 a.status === "pending"
                   ? "bg-yellow-100 text-yellow-700"
                   : a.status === "approved"
                   ? "bg-green-100 text-green-700"
                   : "bg-red-100 text-red-700"
-              }`}
-            >
-              {a.status}
-            </span>
-          </div>
+              }
+            `}
+          >
+            {a.status}
+          </span>
 
-          <div className="border-t border-gray-300 my-4" />
+        </div>
 
-          {/* ACTIONS */}
-          <div className="flex gap-3 flex-wrap">
-            {a.status === "pending" && (
-              <>
-                <button
-                  disabled={actionLoading === a._id}
-                  onClick={() => approve(a._id)}
-                  className="bg-green-600 text-white px-4 py-2 rounded disabled:opacity-50"
-                >
-                  Approve
-                </button>
 
-                <button
-                  disabled={actionLoading === a._id}
-                  onClick={() => reject(a._id)}
-                  className="bg-red-600 text-white px-4 py-2 rounded disabled:opacity-50"
-                >
-                  Reject
-                </button>
-              </>
-            )}
+        <div className="border-t border-gray-200 my-4" />
 
-            {a.status === "approved" && a.feeCollected === false && (
+
+        {/* ACTIONS */}
+        <div className="flex gap-3 flex-wrap">
+
+          {a.status === "pending" && (
+            <>
               <button
                 disabled={actionLoading === a._id}
-                onClick={() => collectFee(a._id)}
-                className="bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-50"
+                onClick={() => approve(a._id)}
+                className="
+                  bg-green-600 text-white
+                  px-4 py-2 rounded-lg
+                  hover:bg-green-700
+                  disabled:opacity-50
+                  transition
+                "
               >
-                Collect Fee
+                Approve
               </button>
-            )}
 
-            {a.feeCollected === true && (
-              <span className="text-green-700 text-sm font-medium">
-                Fee Collected
-              </span>
-            )}
-          </div>
+              <button
+                disabled={actionLoading === a._id}
+                onClick={() => reject(a._id)}
+                className="
+                  bg-red-600 text-white
+                  px-4 py-2 rounded-lg
+                  hover:bg-red-700
+                  disabled:opacity-50
+                  transition
+                "
+              >
+                Reject
+              </button>
+            </>
+          )}
+
+
+          {a.status === "approved" && !a.feeCollected && (
+            <button
+              disabled={actionLoading === a._id}
+              onClick={() => collectFee(a._id)}
+              className="
+                bg-blue-600 text-white
+                px-4 py-2 rounded-lg
+                hover:bg-blue-700
+                disabled:opacity-50
+                transition
+              "
+            >
+              Collect Fee
+            </button>
+          )}
+
+
+          {a.feeCollected && (
+            <span className="text-green-700 text-sm font-medium">
+              ✓ Fee Collected
+            </span>
+          )}
+
         </div>
-      ))}
 
-      {/* STUDENT DETAILS DRAWER */}
-      <StudentProfileDrawer
-        admission={selectedAdmission}
-        onClose={() => setSelectedAdmission(null)}
-      />
-    </div>
-  );
-}
+      </div>
+    ))}
+
+
+    {/* STUDENT DETAILS DRAWER */}
+    <StudentProfileDrawer
+      admission={selectedAdmission}
+      onClose={() => setSelectedAdmission(null)}
+    />
+
+  </div>
+)
+};

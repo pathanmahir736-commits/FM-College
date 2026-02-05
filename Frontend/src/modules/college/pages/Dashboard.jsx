@@ -78,7 +78,7 @@ export default function Dashboard() {
     },
     {
       label: "Total Revenue",
-      value: `₹${Number(data.totalRevenue || 0).toLocaleString()}`,
+      value: `₹${Number(data.revenue?.collected || 0).toLocaleString()}`,
       icon: <IndianRupee />,
       color: "bg-purple-50 text-purple-600",
     },
@@ -172,7 +172,7 @@ export default function Dashboard() {
               >
                 <span>{p.studentName || "—"}</span>
                 <span className="text-blue-600">
-                  ₹{Number(p.amount || p.feePaid || 0).toLocaleString()}
+                  ₹{Number(p.paidAmount || p.feePaid || 0).toLocaleString()}
                 </span>
               </li>
             ))}

@@ -126,28 +126,46 @@ const confirmDelete = async () => {
   return (
     <div className="space-y-10">
       {/* HEADER */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-2xl font-bold text-gray-900">Courses</h2>
-          <p className="text-sm text-gray-500 mt-1">
-            Manage programs, fees and seat availability
-          </p>
-        </div>
+      <div className="flex items-center justify-between mb-8">
 
-        <button
-          onClick={() => {
-            setEditingCourse(null);
-            setName("");
-            setFees("");
-            setSemesters("");
-            setTotalSeats("");
-            setShowForm(true);
-          }}
-          className="bg-blue-600 text-white px-5 py-2 rounded-lg font-medium hover:bg-blue-700 transition"
-        >
-          + Add Course
-        </button>
-      </div>
+  <div>
+    <h2 className="text-3xl font-extrabold tracking-tight
+      bg-gradient-to-r from-blue-600 to-cyan-500
+      bg-clip-text text-transparent">
+      Courses
+    </h2>
+
+    <p className="mt-2 text-sm text-gray-500">
+      Manage programs, pricing, and seat availability
+    </p>
+
+    <div className="mt-3 h-1 w-14 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-full" />
+  </div>
+
+
+  <button
+    onClick={() => {
+      setEditingCourse(null);
+      setName("");
+      setFees("");
+      setSemesters("");
+      setTotalSeats("");
+      setShowForm(true);
+    }}
+    className="
+      flex items-center gap-2
+      bg-gradient-to-r from-blue-600 to-indigo-600
+      text-white px-6 py-2.5 rounded-xl font-medium
+      shadow-md hover:shadow-lg
+      hover:scale-[1.02]
+      transition-all
+    "
+  >
+    <span className="text-lg">+</span>
+    Add Course
+  </button>
+
+</div>
 
       {/* MODAL */}
       {showForm && (

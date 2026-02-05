@@ -48,15 +48,21 @@ export default function Payments() {
   return (
     <div className="space-y-8">
 
-      {/* HEADER */}
-      <div>
-        <h2 className="text-2xl font-bold text-gray-900">
-          Payments & Installments
-        </h2>
-        <p className="text-sm text-gray-500 mt-1">
-          Student fee management, installments & collections
-        </p>
-      </div>
+     <div className="mb-8">
+  <h2 className="text-3xl font-extrabold tracking-tight 
+    bg-gradient-to-r from-blue-600 to-indigo-600 
+    bg-clip-text text-transparent">
+    Payments & Installments
+  </h2>
+
+  <p className="mt-2 text-sm text-gray-500 max-w-xl">
+    Manage student payments, installment plans, and revenue tracking
+    with full transparency.
+  </p>
+
+  <div className="mt-3 h-1 w-16 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full" />
+</div>
+
 
       {/* STATS */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -85,7 +91,7 @@ export default function Payments() {
       {/* TABLE */}
       <div className="bg-white rounded-2xl shadow overflow-hidden">
 
-        <h3 className="text-lg font-semibold p-6 border-b">
+        <h3 className="text-lg font-semibold p-6 border-b border-gray-300">
           Student Payment Ledger
         </h3>
 
@@ -111,7 +117,7 @@ export default function Payments() {
               {rows.map(r => (
                 <tr
                   key={r._id}
-                  className="border-t hover:bg-gray-50"
+                  className="border-t border-gray-300 hover:bg-gray-50"
                 >
 
                   <td className="p-4 font-medium">
